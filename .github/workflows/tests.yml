@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  simavr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sketch: [plab2_frequency_meter, plab3_i2c_traffic_lights, plab4_irrigation_controller]
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc libsimavr-dev libelf-dev
+      - run: tests/run.sh ${{ matrix.sketch }} -Os
+      - run: tests/run.sh ${{ matrix.sketch }} -O0
