@@ -61,5 +61,5 @@ The first run downloads the Arduino core. GitHub Actions runs the same tests.
 
 ## Notes
 
-- The labs were developed with the help of AI. The tests, the simulated board and the CI were written with AI.
-- The pins and the hardware come from the base project of the course, which is not included here.
+- I wrote the sketches for the labs of the course, starting from its base project (pins and hardware), which I completed.
+- The translation into English of labs 3 and 4, the tests, the simulated board and the CI were prepared with the help of AI.
