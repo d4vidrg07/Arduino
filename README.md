@@ -1,8 +1,8 @@
 # Arduino
 
-Embedded programming on the **ATmega2560** (Arduino Mega) written for the Peripherals and Interfaces labs at ULPGC. The code works directly with the microcontroller registers (ports, timers and interrupts) instead of relying only on Arduino library functions.
+My labs for the Peripherals and Interfaces course at ULPGC, on an Arduino Mega (ATmega2560). Most of the code uses the ports, timers and interrupts directly through the registers.
 
-## Projects
+## Labs
 
 | Sketch | What it does |
 |---|---|
