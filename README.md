@@ -34,6 +34,24 @@ My labs for the Peripherals and Interfaces course at ULPGC, on an Arduino Mega (
 
 One module per chip: `rtc_ds3232`, `pca9555`, `eeprom_24lc64`, `lcd`, plus `i2c_functions` and `timers`.
 
+### Connections of lab 4
+
+```mermaid
+flowchart LR
+    MCU["Arduino Mega<br>ATmega2560"]
+    MCU <-->|"I2C by hand<br>pins 4, 39, 40, 41"| BUS((I2C bus))
+    BUS --- RTC["DS3232<br>clock"]
+    BUS --- EE["24LC64<br>EEPROM"]
+    BUS --- PCA["PCA9555<br>port expander"]
+    PCA --- BTN["L, R, ON and OFF<br>buttons"]
+    PCA --> VAL["2 valves"]
+    PCA -->|"INT, pin 20"| MCU
+    MCU -->|"Serial3, pin 14"| LCD["4x20 LCD"]
+    MCU -->|"ports A and L"| SEG["7-segment display"]
+    KEY["4x3 keypad"] -->|"port L"| MCU
+    ROT["Rotary switch"] -->|"pins 50 to 53"| MCU
+```
+
 ## Hardware and tools
 
 - ATmega2560 (Arduino Mega 2560)
